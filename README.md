@@ -1,6 +1,8 @@
-# CCTV Weapon Detection Dataset: free sample (CCTV, YOLO + COCO)
+# CCTV weapon detection dataset for YOLO and COCO
 
-**Synthetic CCTV images of people carrying handguns, rifles, shotguns and scoped rifles, with YOLO and COCO boxes: 60 free images here, 1,000 in the full dataset.**
+This 60-image synthetic CCTV dataset separates `person`, `handgun`, `rifle`, `shotgun` and `sniper_rifle`. The sample includes 45 images with a weapon and 15 look-alike scenes. The boxes are available in YOLO and COCO.
+
+[Compare the 1,000-image release and licence options](https://simuletic.com/datasets/cctv-weapon-detection-dataset?utm_source=github&utm_medium=referral&utm_campaign=weapon_detection&utm_content=overview) · [Sample licence](LICENSE) · [Run the notebook](notebooks/quickstart.ipynb)
 
 ![Six synthetic CCTV images with YOLO boxes: a woman holding a handgun in a convenience store, a person carrying a shotgun in a laundromat in monochrome night mode, a woman with a scoped rifle in a fruit and vegetable market, a person with a rifle in a parking garage, a person with a scoped rifle on riverside stairs at night, and a man carrying a shotgun at a gated entrance](assets/hero_grid.jpg)
 
@@ -10,9 +12,7 @@
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Simuletic/cctv-weapon-dataset/blob/main/notebooks/quickstart.ipynb) [![Licence: CC BY-NC 4.0](https://img.shields.io/badge/licence-CC%20BY--NC%204.0-lightgrey.svg)](LICENSE) [![Full dataset: 1,000 images](https://img.shields.io/badge/full%20dataset-1%2C000%20images-0a7cff.svg)](https://simuletic.com/datasets/cctv-weapon-detection-dataset?utm_source=github&utm_medium=readme&utm_campaign=cctv-weapon-dataset)
 
-This free sample has 60 synthetic CCTV images for **weapon detection, gun detection, firearm detection**, with bounding boxes in **YOLO and COCO** format. The images show people carrying handguns, rifles, shotguns and scoped (sniper) rifles, seen from ceiling- and pole-mounted CCTV cameras in shops, warehouses, car parks, lobbies, kitchens and streets, by day and at night. 15 of them are hard negatives: people carrying bottles, umbrellas, bags, phones, tools or nothing at all. Made by [Simuletic](https://simuletic.com/?utm_source=github&utm_medium=readme&utm_campaign=cctv-weapon-dataset), which builds synthetic CCTV datasets for computer vision.
-
-The sample has the same classes, label rules and folder layout as the full [CCTV Weapon Detection Dataset (1,000 images)](https://simuletic.com/datasets/cctv-weapon-detection-dataset?utm_source=github&utm_medium=readme&utm_campaign=cctv-weapon-dataset), so code you write for the sample runs unchanged on the full set.
+The [141-image PNG release](https://huggingface.co/datasets/Simuletic/cctv-weapon-dataset) uses the broader labels `person` and `weapon`. Never reuse that two-class ID map with these five classes. Inspect predictions on everyday handheld items separately.
 
 ## At a glance
 
@@ -23,7 +23,7 @@ The sample has the same classes, label rules and folder layout as the full [CCTV
 | Classes | 5: `person`, `handgun`, `rifle`, `shotgun`, `sniper_rifle` | same |
 | Labels | YOLO `.txt` + COCO `.json` | same |
 | Resolution | mostly 1536×1024 and 1672×941 JPEG | same |
-| Licence | CC BY-NC 4.0 (non-commercial) | research ($149) or commercial ($590), one-time |
+| Licence | CC BY-NC 4.0 | Separate research or commercial terms |
 
 ## Classes and box counts
 
@@ -91,17 +91,11 @@ The images are fully synthetic: there are no real people and no real incident fo
 
 **Limitations.** Synthetic images do not cover every camera, lens, compression artefact or scene you will meet in deployment. Validate on your own footage, and for production combine synthetic and real data. Some targets are small at CCTV distance; that is deliberate, but it makes the task harder than close-up datasets.
 
-## Get the full dataset
+## Related releases and evaluation
 
-The full **[CCTV Weapon Detection Dataset](https://simuletic.com/datasets/cctv-weapon-detection-dataset?utm_source=github&utm_medium=readme&utm_campaign=cctv-weapon-dataset)** has 1,000 images (213 hard negatives) with the same labels and layout, as a single download. One-time licence: **research $149** (non-commercial, one lab or course) or **commercial $590** (one organisation; models you train are yours). Need other scenes, cameras or classes? See [custom data](https://simuletic.com/custom-data?utm_source=github&utm_medium=readme&utm_campaign=cctv-weapon-dataset).
+[Compare weapon detection datasets](https://simuletic.com/guides/weapon-detection-datasets-compared?utm_source=github&utm_medium=referral&utm_campaign=weapon_detection&utm_content=guide). The [full Simuletic dataset](https://simuletic.com/datasets/cctv-weapon-detection-dataset?utm_source=github&utm_medium=referral&utm_campaign=weapon_detection&utm_content=licence) is licensed separately. Sign in for image licence prices or contact Simuletic about custom camera views. Video scope and pricing are confirmed by email.
 
-Read more: [weapon detection dataset guide on the Simuletic blog](https://simuletic.com/blog/weapon-detection-dataset?utm_source=github&utm_medium=readme&utm_campaign=cctv-weapon-dataset).
-
-## More synthetic CCTV datasets from Simuletic
-
-- [CCTV Knife Detection Dataset](https://github.com/Simuletic/cctv-knife-detection-dataset): free sample on GitHub · [full 1K](https://simuletic.com/datasets/cctv-knife-detection-dataset?utm_source=github&utm_medium=readme&utm_campaign=cctv-weapon-dataset)
-- [CCTV Fall Detection Dataset](https://github.com/Simuletic/cctv-fall-detection-dataset): free sample on GitHub · [full 1K](https://simuletic.com/datasets/cctv-fall-incident-detection-dataset?utm_source=github&utm_medium=readme&utm_campaign=cctv-weapon-dataset)
-- [All datasets](https://simuletic.com/datasets?utm_source=github&utm_medium=readme&utm_campaign=cctv-weapon-dataset) · [Free samples on Hugging Face](https://huggingface.co/Simuletic) · [All GitHub repos](https://github.com/Simuletic)
+Use the supplied training and validation folders for the example. For a deployment decision, reserve independent footage from the intended camera setup.
 
 ## Licence
 
